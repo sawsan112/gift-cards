@@ -1,0 +1,202 @@
+<style>
+    body {
+        background-color: #09090b;
+        color: #ffffff;
+        font-family: monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+    .card {
+        background: #121214;
+        padding: 30px 20px;
+        border-radius: 16px;
+        max-width: 350px;
+        width: 85%;
+        text-align: center;
+        border: 2px solid #ff003c;
+        box-shadow: 0 0 30px rgba(255, 0, 60, 0.25);
+        position: relative;
+        transition: stroke-dashoffset 0.5s ease;
+
+      overflow: hidden; 
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .geass-eye {
+        width: 120px;
+        margin-bottom: 15px;
+        filter: drop-shadow(0 0 8px #ff003c);
+    }
+    h2 {
+        font-size: 20px;
+        letter-spacing: 2px;
+        margin: 0 0 5px 0;
+        font-weight: 900;
+        color: #ffffff;
+    }
+    .status {
+        color: #71717a;
+        font-size: 11px;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+    .question {
+        font-size: 16px;
+        color: #e4e4e7;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+  .buttons-container {
+        position: relative;
+        width: 100%;
+        height: 60px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 14px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        font-family: monospace;
+    }
+
+  #yesBtn {
+        background-color: #ff003c;
+        color: white;
+        box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        z-index: 5;
+    }
+
+  #noBtn {
+        background-color: #27272a;
+        color: #a1a1aa;
+        transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        touch-action: none;
+        z-index: 10;
+    }
+
+  .reward-content {
+        display: none;
+        text-align: center;
+    }
+    .reward-title {
+        color: #ff003c;
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+        animation: pulse 1.5s infinite;
+    }
+    .reward-text {
+        font-size: 14px;
+        color: #d4d4d8;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        padding: 0 10px;
+    }
+    .qr-code-img {
+        width: 180px;
+        height: 180px;
+        border: 2px solid #ff003c;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+    .sync-text {
+        color: #71717a;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+    @keyframes pulse {
+        0% { opacity: 0.8; }
+        50% { opacity: 1; filter: drop-shadow(0 0 10px #ff003c); }
+        100% { opacity: 0.8; }
+    }
+</style>
+
+<div class="card" id="mainCard">
+    <div id="phase1" style="width: 100%;">
+        <svg class="geass-eye" viewBox="0 0 100 50">
+            <path d="M10,25 C30,5 70,5 90,25 C70,45 30,45 10,25 Z" fill="none" stroke="#ff003c" stroke-width="2"/>
+            <path d="M35,25 C40,15 60,15 65,25 C60,35 40,35 35,25 Z" fill="#ff003c"/>
+            <path d="M48,25 Q50,18 52,25 Q50,32 48,25 Z" fill="#121214"/>
+            <path d="M25,25 Q35,22 40,25 M75,25 Q65,22 60,25" stroke="#ff003c" stroke-width="1.5" fill="none"/>
+        </svg>
+<h2>SYSTEM OVERRIDE</h2>
+        <div class="status">[ PROTOCOL: DECRYPTION_REQUEST ]</div>
+        
+        <div class="question">Execute decryption protocol for Geass_On_My_Soul.exe?</div>
+        
+        <div class="buttons-container" id="btnContainer">
+            <button id="yesBtn" onclick="revealReward()">ALLOW</button>
+            <button id="noBtn" ontouchstart="escapeBtn(event)" onmouseover="escapeBtn(event)">DENY</button>
+        </div>
+    </div>
+
+    <div id="phase2" class="reward-content">
+        <div class="reward-title">[ ACCESS GRANTED ]</div>
+        <div class="status">[ SYSTEM_ALERT: HAPPY_BIRTHDAY ]</div>
+        
+        <div class="reward-text">
+           System Alert: A rare anomaly detected. Today marks the birth of the only person who holds an absolute order over my soul. Happy Birthday. I love you, completely and unconditionally.
+        </div>
+        
+        <img class="qr-code-img" src="https://i.postimg.cc/gkxgQfKP/qrcode-362984167-684a7dbf0898a148aad25384120e908a.png" alt="QR Code" onclick="fallbackRedirect()">
+        
+        <div class="sync-text">Scan or Tap code to synchronize</div>
+    </div>
+</div>
+
+<script>
+    let isFirstMove = true;
+
+    function escapeBtn(e) {
+        e.preventDefault();
+        const noBtn = document.getElementById('noBtn');
+        const card = document.getElementById('mainCard');
+        
+
+      if (isFirstMove) {
+            noBtn.style.position = 'absolute';
+            isFirstMove = false;
+        }
+        
+
+      const paddingOffset = 25;
+        const maxX = card.clientWidth - noBtn.offsetWidth - paddingOffset;
+        const maxY = card.clientHeight - noBtn.offsetHeight - paddingOffset;
+        
+        // توليد إحداثيات عشوائية آمنة تماماً ولا تخرج عن الهيكل الرئيسي
+        const randomX = Math.max(paddingOffset, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(paddingOffset, Math.floor(Math.random() * maxY));
+        
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+    }
+
+    function revealReward() {
+        document.getElementById('phase1').style.display = 'none';
+        document.getElementById('phase2').style.display = 'block';
+        document.getElementById('mainCard').style.borderColor = '#ff003c';
+        document.getElementById('mainCard').style.boxShadow = '0 0 40px rgba(255, 0, 60, 0.5)';
+    }
+
+    function fallbackRedirect() {
+        window.open("https://music.youtube.com/playlist?list=PL4Ve48WPz_0gUaWVQXxfzrziZNdzP4-QJ&si=y6IFPAuqt6Qu-QFI", "_blank");
+    }
+</script>
